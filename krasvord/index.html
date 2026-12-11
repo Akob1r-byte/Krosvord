@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veb tizimlari — Interaktiv Krossvord</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Orqa fondagi uchuvchi kompyuterlar, gullar va daraxt sahnasi -->
+    <div id="bee-garden" class="bee-garden" aria-hidden="true">
+        <div class="honey-meter-box">
+            <div class="honey-meter-label">🍯 Daraxt asali: <span id="honey-percent">0%</span></div>
+            <div class="honey-meter-track">
+                <div id="honey-meter-fill" class="honey-meter-fill"></div>
+            </div>
+        </div>
+
+        <div class="tree-box" id="hive-tree">🌳</div>
+
+        <div class="flowers-row">
+            <div class="flower" data-flower="0" style="left: 6%;">🌻</div>
+            <div class="flower" data-flower="1" style="left: 19%;">🌼</div>
+            <div class="flower" data-flower="2" style="left: 32%;">🌷</div>
+            <div class="flower" data-flower="3" style="left: 45%;">🌺</div>
+            <div class="flower" data-flower="4" style="left: 71%;">🌻</div>
+            <div class="flower" data-flower="5" style="left: 86%;">🌼</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Eng tepada alohida to'rtburchak ichidagi sarlavha va variant -->
+        <div class="top-title-box">
+            <h1>🐝 Veb tizimlari: Interaktiv Krossvord</h1>
+            <div id="variant-subtitle" class="variant-subtitle">1-variant: HTML asoslari</div>
+        </div>
+
+        <!-- Yuqori boshqaruv paneli -->
+        <header class="header">
+            <div class="title-row">
+                <span class="badge">Boshlangʻich daraja</span>
+                <button id="sound-toggle-btn" class="btn btn-sound" title="Ovozni yoqish yoki oʻchirish">🔊 Ovoz: ON</button>
+            </div>
+
+            <!-- To'ldirish jarayoni (progress) chizig'i -->
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span>Toʻldirilgan kataklar: <strong id="progress-count">0 / 0</strong></span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="controls-bar">
+                <!-- Taymer va Start / Stop / Restart tugmalari -->
+                <div class="timer-group">
+                    <div class="timer-box">⏱ Vaqt: <span id="timer">00:00</span></div>
+                    <button id="start-timer-btn" class="btn btn-start">▶ Boshlash</button>
+                    <button id="stop-timer-btn" class="btn btn-stop">⏸ Stop</button>
+                    <button id="restart-timer-btn" class="btn btn-restart">↻ Qayta boshlash</button>
+                </div>
+
+                <!-- Asosiy o'yin tugmalari -->
+                <div class="action-buttons">
+                    <button id="hint-btn" class="btn btn-hint">✨ Podskazka (<span id="hints-left">6</span>/6)</button>
+                    <button id="switch-variant-btn" class="btn btn-secondary">Variant (1/6)</button>
+                    <button id="clear-errors-btn" class="btn btn-clear-err">🧹 Xatolarni oʻchirish</button>
+                    <button id="check-btn" class="btn btn-primary">✔ Tekshirish</button>
+                    <button id="reset-btn" class="btn btn-danger">🗑 Tozalash</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Yakuniy natija kartochkasi -->
+        <div id="win-message" class="win-banner hidden">
+            <div class="win-title">🍯 Barakalla! Barcha soʻzlarni toʻgʻri topdingiz!</div>
+            <div class="win-stats">
+                <span>⏱ Vaqt: <strong id="final-time">00:00</strong></span>
+                <span>📚 Variant: <strong id="final-variant">1-variant</strong></span>
+                <span>✨ Qolgan podskazka: <strong id="final-hints">6</strong></span>
+            </div>
+        </div>
+
+        <!-- Asosiy ishchi maydon -->
+        <main class="game-layout">
+            <section class="grid-section">
+                <div id="crossword-grid" class="crossword-grid"></div>
+
+                <!-- Tanlangan savol / atama izohi kartochkasi -->
+                <div id="active-clue-card" class="clue-card">
+                    <div class="clue-card-label">Tanlangan savol:</div>
+                    <div id="active-clue-text" class="clue-card-text">
+                        Krossvord katagini yoki savolni bosing — izoh shu yerda koʻrinadi.
+                    </div>
+                </div>
+            </section>
+
+            <section class="clues-section">
+                <div class="clues-box">
+                    <h2>➡ Gorizontal</h2>
+                    <ul id="across-clues" class="clue-list"></ul>
+                </div>
+                <div class="clues-box">
+                    <h2>⬇ Vertikal</h2>
+                    <ul id="down-clues" class="clue-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
